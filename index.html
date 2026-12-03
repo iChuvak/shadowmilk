@@ -60,6 +60,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .ghost.icon{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
 .ghost.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+/* новогодняя гирлянда из ёлочных игрушек, показывается с 1 декабря по 14 января */
+.garland{margin:-10px -16px -6px;color:var(--muted);pointer-events:none}
+.garland[hidden]{display:none}
+.garland svg{display:block;width:100%;height:auto;overflow:visible}
+.toy{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+.toy:nth-child(even){animation-duration:2.6s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.toy{animation:none}}
 /* piano */
 .piano{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
 .pkey{position:relative;height:96px;background:var(--key);color:#1d1b3a;border:1.5px solid var(--line);border-radius:4px 4px 12px 12px;padding:0 0 9px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1px}
@@ -171,6 +179,7 @@ li:first-child{border-top:0}
 </head>
 <body>
 <div class="wrap" id="app">
+  <div class="garland" id="garland" aria-hidden="true" hidden></div>
   <header>
     <div>
       <h1>Собери рюкзак</h1>
@@ -356,6 +365,20 @@ function render(){
   document.getElementById("prog").innerHTML=p;
 }
 
+/* ---------- Новый год: с 1 декабря по 14 января ---------- */
+function isXmas(){var d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=14);}
+function garland(){
+  var g=document.getElementById("garland"); if(!isXmas()){g.hidden=true;return;}
+  // [x, y нити на шнуре, длина нити, радиус, цвет]
+  var toys=[[22,7,10,9,"#5b8def"],[65,14,12,11,"#d6336c"],[108,10,8,8,"#ffc93c"],[152,10,14,10,"#1f9d73"],[195,16,10,12,"#ff8a3d"],[238,10,14,9,"#d6336c"],[282,10,8,10,"#5b8def"],[325,14,12,11,"#ffc93c"],[368,7,10,9,"#1f9d73"]];
+  var h='<svg viewBox="0 0 390 62" role="presentation"><path d="M0 4 Q65 24 130 8 Q195 26 260 8 Q325 24 390 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
+  toys.forEach(function(t){
+    var x=t[0],y=t[1],l=t[2],r=t[3],cy=y+l+3+r;
+    h+='<g class="toy"><path d="M'+x+' '+y+' V'+(y+l)+'" stroke="currentColor" stroke-width="1"/><rect x="'+(x-3)+'" y="'+(y+l)+'" width="6" height="4" rx="1" fill="#c9a227"/><circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+t[4]+'"/><ellipse cx="'+(x-r*0.35)+'" cy="'+(cy-r*0.35)+'" rx="'+(r*0.28)+'" ry="'+(r*0.42)+'" fill="#fff" opacity=".55" transform="rotate(-30 '+(x-r*0.35)+' '+(cy-r*0.35)+')"/></g>';
+  });
+  g.innerHTML=h+'</svg>'; g.hidden=false;
+}
+
 /* ---------- Пасхалка: чёрные клавиши играют ---------- */
 var AC=null, FREQ=[277.18,311.13,369.99,415.30,466.16], lastNotes=[];
 function tone(f,at,len,type,vol){
@@ -375,19 +398,30 @@ function fly(leftPct,ch,big){
 function blackKey(btn){
   var i=+btn.dataset.note, left=parseFloat(btn.style.left);
   tone(FREQ[i]); btn.classList.add("hit"); setTimeout(function(){btn.classList.remove("hit");},140);
-  fly(left,["🎵","🎶","♪","♫"][i]);
+  fly(left,(isXmas()?["🔔","❄️","🎄","⭐"]:["🎵","🎶","♪","♫"])[i]);
   lastNotes.push(i); if(lastNotes.length>4) lastNotes.shift();
   if(lastNotes.join("")==="0123"){            // все четыре по порядку слева направо — секретная мелодия
     lastNotes=[];
-    // Клод Дебюсси, «Лунный свет» (Clair de lune, 1905) — начало темы, верхний голос. Общественное достояние.
-    var U=0.34, at=0.45;
-    [[830.61,3],[698.46,3],[622.25,1],[698.46,1],[622.25,4],[554.37,1],[622.25,1],[554.37,5]].forEach(function(n,k){
-      tone(n[0],at,n[1]*U+0.9,"sine",0.22);
-      (function(t,k){setTimeout(function(){fly(10+k*11.5,k%2?"✨":"🌙",true);},t*1000);})(at,k);
-      at+=n[1]*U;
-    });
-    // пока играет мелодия, по всей клавиатуре вспыхивают звёзды
-    for(var q=0;q<22;q++){(function(q){setTimeout(function(){fly(6+Math.random()*88,["⭐","✨","🌟"][q%3]);},450+q*280);})(q);}
+    if(isXmas()){
+      // Jingle Bells (Джеймс Пьерпонт, 1857) — начало припева. Общественное достояние.
+      var E=659.25,G=783.99,C=523.25,D=587.33,U2=0.26,at2=0.45;
+      [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,0.5],[E,4]].forEach(function(n,k){
+        tone(n[0],at2,n[1]*U2+0.5,"triangle",0.26); tone(n[0]*2,at2,n[1]*U2+0.3,"sine",0.08);   // верхняя октава даёт звон
+        (function(t,k){setTimeout(function(){fly(8+k*8.4,["🔔","🎄","🔔","⭐"][k%4],true);},t*1000);})(at2,k);
+        at2+=n[1]*U2;
+      });
+      for(var w=0;w<18;w++){(function(w){setTimeout(function(){fly(6+Math.random()*88,["❄️","✨","❄️"][w%3]);},450+w*240);})(w);}
+    }else{
+      // Клод Дебюсси, «Лунный свет» (Clair de lune, 1905) — начало темы, верхний голос. Общественное достояние.
+      var U=0.34, at=0.45;
+      [[830.61,3],[698.46,3],[622.25,1],[698.46,1],[622.25,4],[554.37,1],[622.25,1],[554.37,5]].forEach(function(n,k){
+        tone(n[0],at,n[1]*U+0.9,"sine",0.22);
+        (function(t,k){setTimeout(function(){fly(10+k*11.5,k%2?"✨":"🌙",true);},t*1000);})(at,k);
+        at+=n[1]*U;
+      });
+      // пока играет мелодия, по всей клавиатуре вспыхивают звёзды
+      for(var q=0;q<22;q++){(function(q){setTimeout(function(){fly(6+Math.random()*88,["⭐","✨","🌟"][q%3]);},450+q*280);})(q);}
+    }
   }
 }
 
@@ -448,9 +482,9 @@ document.addEventListener("submit",function(ev){
   save();render();
 });
 
-save();render();
+save();garland();render();
 // каждый раз при возврате в приложение показываем актуальный день
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&!editing){day=defaultDay();render();}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&!editing){day=defaultDay();garland();render();}});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 })();
 </script>
