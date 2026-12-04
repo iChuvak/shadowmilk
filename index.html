@@ -66,9 +66,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .garland svg{display:block;width:100%;height:auto;overflow:visible}
 .toy{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
 .toy{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.toy.ring{animation:ring .9s ease-out}
-@keyframes ring{0%{transform:rotate(0)}15%{transform:rotate(24deg)}35%{transform:rotate(-18deg)}55%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
 .toy:nth-child(even){animation-duration:2.6s;animation-direction:alternate-reverse}
+/* звон: одинаково для всех игрушек. Правило стоит после правила для чётных и задаёт все параметры анимации, иначе чётные и нечётные качались по-разному */
+.garland .toy.ring{animation:ring .9s ease-out 0s 1 normal none}
+@keyframes ring{0%{transform:rotate(0)}15%{transform:rotate(17deg)}35%{transform:rotate(-13deg)}55%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.toy{animation:none}}
 /* piano */
