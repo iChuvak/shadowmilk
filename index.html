@@ -65,6 +65,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .garland[hidden]{display:none}
 .garland svg{display:block;width:100%;height:auto;overflow:visible}
 .toy{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+.toy{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.toy.ring{animation:ring .9s ease-out}
+@keyframes ring{0%{transform:rotate(0)}15%{transform:rotate(24deg)}35%{transform:rotate(-18deg)}55%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}100%{transform:rotate(0)}}
 .toy:nth-child(even){animation-duration:2.6s;animation-direction:alternate-reverse}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.toy{animation:none}}
@@ -373,9 +376,9 @@ function garland(){
   // [x, y нити на шнуре, длина нити, радиус, цвет]
   var toys=[[22,7,10,9,"#5b8def"],[65,14,12,11,"#d6336c"],[108,10,8,8,"#ffc93c"],[152,10,14,10,"#1f9d73"],[195,16,10,12,"#ff8a3d"],[238,10,14,9,"#d6336c"],[282,10,8,10,"#5b8def"],[325,14,12,11,"#ffc93c"],[368,7,10,9,"#1f9d73"]];
   var h='<svg viewBox="0 0 390 62" role="presentation"><path d="M0 4 Q65 24 130 8 Q195 26 260 8 Q325 24 390 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>';
-  toys.forEach(function(t){
+  toys.forEach(function(t,ti){
     var x=t[0],y=t[1],l=t[2],r=t[3],cy=y+l+3+r;
-    h+='<g class="toy"><path d="M'+x+' '+y+' V'+(y+l)+'" stroke="currentColor" stroke-width="1"/><rect x="'+(x-3)+'" y="'+(y+l)+'" width="6" height="4" rx="1" fill="#c9a227"/><circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+t[4]+'"/><ellipse cx="'+(x-r*0.35)+'" cy="'+(cy-r*0.35)+'" rx="'+(r*0.28)+'" ry="'+(r*0.42)+'" fill="#fff" opacity=".55" transform="rotate(-30 '+(x-r*0.35)+' '+(cy-r*0.35)+')"/></g>';
+    h+='<g class="toy" data-toy="'+ti+'"><circle cx="'+x+'" cy="'+cy+'" r="20" fill="transparent"/><path d="M'+x+' '+y+' V'+(y+l)+'" stroke="currentColor" stroke-width="1"/><rect x="'+(x-3)+'" y="'+(y+l)+'" width="6" height="4" rx="1" fill="#c9a227"/><circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="'+t[4]+'"/><ellipse cx="'+(x-r*0.35)+'" cy="'+(cy-r*0.35)+'" rx="'+(r*0.28)+'" ry="'+(r*0.42)+'" fill="#fff" opacity=".55" transform="rotate(-30 '+(x-r*0.35)+' '+(cy-r*0.35)+')"/></g>';
   });
   g.innerHTML=h+'</svg>'; g.hidden=false;
 }
@@ -426,6 +429,43 @@ function blackKey(btn){
   }
 }
 
+/* ---------- Пасхалка: игрушки на гирлянде звенят; все девять слева направо — снегопад ---------- */
+var BELL=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5,1174.66], lastToys=[], snowBusy=false;
+function toyTap(g){
+  var i=+g.getAttribute("data-toy");
+  tone(BELL[i],0,1.1,"triangle",0.22); tone(BELL[i]*2,0,0.7,"sine",0.09);
+  g.classList.remove("ring"); void g.getBoundingClientRect(); g.classList.add("ring");
+  setTimeout(function(){g.classList.remove("ring");},920);
+  lastToys.push(i); if(lastToys.length>9) lastToys.shift();
+  if(lastToys.join("")==="012345678"){lastToys=[];snow();}
+}
+function snow(){
+  if(snowBusy) return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv=document.createElement("canvas"), ctx=cv.getContext&&cv.getContext("2d"); if(!ctx) return;
+  snowBusy=true;
+  var W=window.innerWidth, H=window.innerHeight, R=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*R; cv.height=H*R; cv.setAttribute("aria-hidden","true");
+  cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  document.body.appendChild(cv); ctx.scale(R,R);
+  var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches, col=dark?"#ffffff":"#5aa5f5";
+  var fl=[], t0=null, last=0, LIFE=8000;
+  for(var k=0;k<110;k++) fl.push({x:Math.random()*W,y:-Math.random()*H*1.2,s:10+Math.random()*18,v:55+Math.random()*90,ph:Math.random()*6.28,w:12+Math.random()*22});
+  ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle=col;
+  function frame(ts){
+    if(t0===null){t0=ts;last=ts;}
+    var el=ts-t0, dt=Math.min(ts-last,50)/1000; last=ts;
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=el>LIFE-1200?Math.max(0,(LIFE-el)/1200):1;
+    fl.forEach(function(f){
+      f.y+=f.v*dt; f.ph+=dt*1.6; if(f.y>H+20){f.y=-20;f.x=Math.random()*W;}
+      ctx.font=f.s+"px system-ui, sans-serif"; ctx.fillText("\u2744",f.x+Math.sin(f.ph)*f.w,f.y);
+    });
+    if(el<LIFE) requestAnimationFrame(frame); else {cv.remove();snowBusy=false;}
+  }
+  requestAnimationFrame(frame);
+}
+
 /* ---------- Фейерверк, когда собрано всё ---------- */
 var allNow=false, fwBusy=false;
 function fireworks(){
@@ -472,6 +512,7 @@ function fireworks(){
 
 /* ---------- События ---------- */
 document.addEventListener("click",function(ev){
+  var toy=ev.target.closest&&ev.target.closest("[data-toy]"); if(toy){toyTap(toy);return;}
   var t=ev.target.closest("button"); if(!t) return;
   if(t.dataset.note){blackKey(t);return;}
   if(t.dataset.day){day=+t.dataset.day;render();return;}
