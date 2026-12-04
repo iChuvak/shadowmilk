@@ -97,7 +97,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* progress */
 .prog{display:flex;flex-direction:column;gap:8px}
 .prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.prog-row{min-height:26px}
 .prog-row strong{font-family:var(--f-display);font-size:16px}
+.prog-row strong.ok{color:var(--done);display:flex;align-items:center;gap:8px}
+.okmark{flex:none;width:22px;height:22px;border-radius:50%;background:var(--done);display:grid;place-items:center}
+.okmark svg{width:13px;height:13px}
 .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--done);border-radius:999px;transition:width .25s}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
@@ -190,7 +194,7 @@ li:first-child{border-top:0}
   </header>
   <div class="piano" id="piano" role="tablist" aria-label="День недели"></div>
   <div class="ticket" id="ticket" aria-live="polite"></div>
-  <div class="prog" id="prog"></div>
+  <div class="prog" id="prog" aria-live="polite"></div>
   <div id="warn" class="warn" hidden>Телефон не сохраняет изменения. Галочки и новые вещи пропадут, когда ты закроешь страницу.</div>
   <div id="list" style="display:flex;flex-direction:column;gap:12px"></div>
 </div>
@@ -362,9 +366,8 @@ function render(){
   });
   document.getElementById("list").innerHTML=h;
 
-  var p='<div class="prog-row"><strong>Собрано '+done+' из '+total+'</strong>'+(done?'<button type="button" class="linkbtn" id="resetBtn">Снять галочки</button>':'')+'</div><div class="bar"><i style="width:'+(total?Math.round(done*100/total):0)+'%"></i></div>';
+  var p='<div class="prog-row">'+((total&&done===total)?'<strong class="ok"><span class="okmark">'+CHECK+'</span>Рюкзак собран</strong>':'<strong>Собрано '+done+' из '+total+'</strong>')+''+(done?'<button type="button" class="linkbtn" id="resetBtn">Снять галочки</button>':'')+'</div><div class="bar"><i style="width:'+(total?Math.round(done*100/total):0)+'%"></i></div>';
 
-  if(total&&done===total) p+='<div class="allset">Всё собрано. Рюкзак готов.</div>';
   document.getElementById("prog").innerHTML=p;
   allNow=!!(total&&done===total);
 }
@@ -495,15 +498,6 @@ function fireworks(){
       ctx.globalAlpha=Math.sqrt(Math.max(0,1-q.age/q.life)); ctx.fillStyle=q.c;
       ctx.beginPath(); ctx.arc(q.x,q.y,q.r,0,Math.PI*2); ctx.fill();
     });
-    // надпись по центру: список к этому моменту прокручен вниз, и плашку «Всё собрано» наверху не видно
-    var ta=el<250?el/250:el>2400?Math.max(0,1-(el-2400)/500):1, msg="Рюкзак собран!";
-    if(ta>0){
-      ctx.globalAlpha=ta; ctx.font="800 26px Unbounded, Manrope, system-ui, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
-      var tw=ctx.measureText(msg).width+48, th=64, tx=W/2, ty=H*0.42;
-      ctx.fillStyle="#1f9d73"; ctx.beginPath();
-      if(ctx.roundRect) ctx.roundRect(tx-tw/2,ty-th/2,tw,th,20); else ctx.rect(tx-tw/2,ty-th/2,tw,th);
-      ctx.fill(); ctx.fillStyle="#fff"; ctx.fillText(msg,tx,ty+1);
-    }
     ctx.globalAlpha=1;
     if(el<LIFE||parts.length) requestAnimationFrame(frame); else {cv.remove();fwBusy=false;}
   }
