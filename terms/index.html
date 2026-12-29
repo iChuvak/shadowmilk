@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Термины">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14132a" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Музыкальные термины</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f8;--card:#fff;--ink:#1d1b3a;--muted:#5f5d7e;--line:#d9dbea;--accent:#d6336c;--accent-ink:#fff;--done:#187f5c;--done-ink:#fff;--key:#fff;--black:#1d1b3a;--fd:"Unbounded","Manrope",system-ui,sans-serif;--fb:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14132a;--card:#211f40;--ink:#f1f0fb;--muted:#a6a4c6;--line:#35335a;--accent:#ff6b9d;--accent-ink:#1d1b3a;--done:#4fd1a5;--done-ink:#14132a;--key:#e9e8f5;--black:#0b0a1a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14132a;--card:#211f40;--ink:#f1f0fb;--muted:#a6a4c6;--line:#35335a;--accent:#ff6b9d;--accent-ink:#1d1b3a;--done:#4fd1a5;--done-ink:#14132a;--key:#e9e8f5;--black:#0b0a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--fb);-webkit-text-size-adjust:100%}
+.wrap{max-width:600px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:var(--fd);font-weight:800;margin:0;line-height:1.15}h1{font-size:20px}h2{font-size:17px}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mut{color:var(--muted);font-size:15px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ghost{background:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600}
+.big{width:100%;border:0;border-radius:14px;padding:18px 8px;font:800 17px/1.2 var(--fd);background:var(--accent);color:var(--accent-ink)}
+.big.ok{background:var(--done);color:var(--done-ink)}.big.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three .big{font-size:14px;padding:14px 4px}.three small{display:block;font:600 13px/1.25 var(--fb);margin-top:4px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--done)}
+.fc{position:relative;min-height:min(56vh,400px);background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;box-shadow:0 7px 0 -1px var(--card),0 7px 0 0 var(--line),0 14px 0 -3px var(--card),0 14px 0 -2px var(--line);margin-bottom:14px}
+.fc.back{border-color:var(--accent)}
+.term{font:800 clamp(27px,8vw,42px)/1.15 var(--fd);overflow-wrap:break-word;max-width:100%}
+.pron{font-size:20px;color:var(--muted)}.mean{font-size:25px;font-weight:800;line-height:1.25}
+.hook{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:16px}
+.snd{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;gap:6px}.seg button{flex:1;background:none;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-weight:600;padding:6px}
+.seg .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;background:none;border:0;text-align:left;padding:4px 0;font-size:16px;font-weight:600}
+.cat span{color:var(--muted);font-weight:400;font-size:15px}.cat .bar{grid-column:1/-1}
+.w1{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.w1 .mut b{color:var(--ink);font-weight:600}
+#find{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+.link{background:none;border:0;color:var(--muted);font-size:15px;text-decoration:underline;align-self:flex-start;padding:0}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><h1>Музыкальные термины</h1></main>
+<script>
+{
+/* Слова из листа школы: термин | произношение | значение */
+const CATS=[
+["Медленные темпы",`Grave|граве|Тяжело
+Largo|лярго|Широко
+Larghetto|ляргетто|Довольно широко. Подвижнее, чем largo
+Adagio|адажио|Медленно
+Lento|ленто|Протяжно. Подвижнее, чем largo`],
+["Умеренные темпы",`Andante|анданте|В характере шага, спокойно
+Andantino|андантино|Скорее, чем andante
+Moderato|модерато|Умеренно, сдержанно
+Allegretto|аллегретто|Медленнее, чем allegro`],
+["Быстрые темпы",`Allegro|аллегро|Скоро
+Vivo, Vivace|виво, виваче|Живо, оживлённо
+Presto|прэсто|Быстро`],
+["Изменения темпа",`Accelerando|аччелерандо|Ускоряя
+Ritenuto|ритэнуто|Задерживая, замедляя
+Più mosso|пью моссо|Более подвижно
+Meno mosso|мено моссо|Менее подвижно
+A tempo|а тэмпо|В темпе
+Stringendo|стринджэндо|Сжимая, ускоряя
+Sostenuto|состэнуто|Сдержанно
+Con moto|кон мото|С движением
+Rallentando|раллентандо|Замедляя
+Ritardando|ритардандо|Запаздывая
+Allargando|алляргандо|Расширяя
+Ritmico|ритмико|Ритмично
+Tempo giusto|тэмпо джусто|Точно в темпе
+Ad libitum|ад либитум|Свободно, по желанию
+A piacere|а пьячере|По усмотрению исполнителя, свободно
+L’istesso tempo|листессо тэмпо|Тот же темп
+Tempo rubato|тэмпо рубато|Ритмически свободно
+Temperando|тэмперандо|Умеряя, смягчая
+Liberamente|либэрамэнтэ|Свободно, вольно
+Doppio movimento|доппио мовимэнто|Вдвое скорее`],
+["Способы звукоизвлечения",`Legato|легато|Связно
+Non legato|нон легато|Не связно
+Portamento|портамэнто|Протяжно, но не связно
+Poco legato|поко легато|Не очень связно
+Secco|сэкко|Сухо
+Staccato|стаккато|Отрывисто
+Tenuto|тэнуто|Выдержанно
+Glissando|глиссандо|Скользя
+Martellato|мартэллато|Очень отрывисто, сильно и резко`],
+["Динамика",`Piano|пиано|Тихо
+Forte|фортэ|Громко
+Mezzo piano|мэццо пиано|Не очень тихо
+Mezzo forte|мэццо форте|Не очень громко
+Diminuendo|диминуэндо|Уменьшая силу звука
+Crescendo|крешэндо|Увеличивая силу звука
+Subito forte|субито форте|Внезапно громко
+Subito piano|субито пиано|Внезапно тихо
+Sotto voce|сотто воче|Вполголоса
+Mezza voce|мэцца воче|Вполголоса
+Calando|каляндо|Стихая
+Smorzando|сморцандо|Приглушая
+Morendo|морэндо|Замирая`],
+["Характер исполнения",`Con spirito|кон спирито|С увлечением, жаром
+Con tenerezza|кон тэнэрэцца|Нежно, мягко
+Deciso|дечизо|Решительно, смело
+Delicatamente|деликатамэнтэ|Нежно, утончённо
+Dolce|дольче|Нежно
+Doloroso|долорозо|Печально, с болью
+Elegante|элегантэ|Изящно, элегантно
+Elegiaco|эледжиако|Элегично, печально
+Energico|энерджико|Энергично
+Espansivo|эспансиво|Бурно
+Espressivo|эспрессиво|Выразительно
+Estatico|эстатико|Восторженно, в экстазе
+Fantastico|фантастико|Фантастично
+Feroce|фэрочэ|Свирепо, бурно
+Funebre|фунэбрэ|Траурно, похоронно
+Furioso|фуриозо|Яростно, неистово
+Giocoso|джиокозо|Весело, игриво
+Grazioso|грациозо|Грациозно
+Imitando|имитандо|Подражая
+Impetuoso|импэтуозо|Стремительно, пылко
+Irato|ирато|Гневно
+Lamentoso|ламэнтозо|Жалобно
+Leggiero|леджьеро|Легко
+Lusingando|люзингандо|Вкрадчиво, льстиво
+Maestoso|маэстозо|Величественно, торжественно
+Marcato|маркато|Подчёркивая, выделяя
+Marziale|марциале|Маршеобразно
+Mesto|мэсто|Печально, грустно
+Nobile|нобиле|Благородно
+Patetico|патэтико|Патетически, воодушевлённо
+Pesante|пэзантэ|Тяжело, грузно
+Placido|плачидо|Безмятежно
+Pomposo|помпозо|Величественно, пышно
+Risoluto|ризолюто|Решительно
+Ricercato|ричэркато|Изысканно
+Scherzando|скерцандо|Шутливо
+Semplice|сэмпличэ|Просто
+Sentimento|сэнтимэнто|Искренне, выразительно
+Tranquillo|транкуилло|Спокойно
+Veloce|вэлочэ|Быстро, бегло
+Vigoroso|вигорозо|Бодро, энергично
+Virtuoso|виртуозо|С лёгкостью
+Volante|волантэ|Полётно`],
+["Вспомогательные слова",`Ma|ма|Но
+Molto|мольто|Очень
+Meno|мэно|Менее
+Poco|поко|Немного
+Più|пью|Более
+Non troppo|нон троппо|Не очень
+Subito|субито|Внезапно
+Alla|алла|В духе
+Quasi|квази|Подобно, как бы, вроде
+Poco a poco|поко а поко|Мало-помалу
+Sempre|сэмпрэ|Всё время
+Simile|симиле|Так же`],
+["Указания в нотах",`Alla breve|алля брэвэ|Четырёхчетвертной такт, в котором счёт ведётся на 2
+Con pedale|кон педале|С педалью
+Senza pedale|сэнца педале|Без педали
+Una corda|уна корда|На левой педали
+Tre corde|трэ кордэ|Без левой педали
+Attacca|аттака|Без перерыва
+Da capo al fine|да капо аль финэ|С начала до слова «конец»
+Segno|сеньо|Знак
+Mano destra|мано дэстра|Правая рука
+Mano sinistra|мано синистра|Левая рука`]];
+/* Подсказки: за что зацепиться памятью */
+const HOOK={"Adagio":"Ad agio по-итальянски «с удобством», не торопясь.","Largo":"Largo значит «широкий».","Larghetto":"Уменьшительное от largo: «маленькое largo», чуть быстрее.","Lento":"Похоже на «лента»: тянется медленно.","Grave":"Гравитация: всё тяжёлое тянет вниз.","Andante":"От andare, «идти». Обычный шаг.","Andantino":"«Маленькое andante»: шажки мельче и быстрее.","Moderato":"Модератор следит, чтобы всё было в меру.","Allegretto":"«Маленькое allegro»: бодро, но не так быстро.","Allegro":"Allegro значит «весёлый».","Vivo, Vivace":"Viva! «Да здравствует!», то есть «пусть живёт».","Presto":"Престо! Так фокусник говорит, и всё готово вмиг.","Accelerando":"Акселератор: педаль газа.","Ritenuto":"От ritenere, «удерживать».","Più mosso":"Più (более) + mosso (подвижно).","Meno mosso":"Meno (менее) + mosso. Минус движение.","A tempo":"Вернись в прежний темп.","Stringendo":"Стринги, струна: натягиваем и сжимаем.","Sostenuto":"От sostenere, «поддерживать».","Con moto":"Мотор! Con moto значит «с движением».","Rallentando":"Внутри спряталось lento, «медленно».","Ritardando":"Tardi по-итальянски «поздно».","Allargando":"Внутри спряталось largo, «широко».","Tempo giusto":"Giusto значит «правильный».","Ad libitum":"Это латынь: «как угодно».","A piacere":"Piacere значит «удовольствие»: как тебе нравится.","L’istesso tempo":"Istesso значит «тот же самый».","Tempo rubato":"Rubato значит «украденный»: тут время украли, там вернули.","Temperando":"Темперамент наоборот: умеряем пыл.","Liberamente":"От libero, «свободный».","Doppio movimento":"Doppio значит «двойной». Как двойной эспрессо.","Legato":"Лига над нотами: они связаны.","Non legato":"Non значит «не».","Poco legato":"Poco значит «немного».","Secco":"Secco значит «сухой».","Staccato":"Staccato значит «оторванный». Точка над нотой.","Tenuto":"От tenere, «держать».","Glissando":"Скользим по клавишам, как по льду.","Martellato":"Martello значит «молоток».","Piano":"Первая половина слова «пиано-форте»: тихо.","Forte":"Вторая половина слова «фортепиано» наоборот: громко. Форт крепкий и сильный.","Mezzo piano":"Mezzo значит «половина», «средне».","Mezzo forte":"Mezzo значит «половина», «средне».","Diminuendo":"Вилка сужается. Внутри прячется «мини».","Crescendo":"От crescere, «расти». Вилка раскрывается.","Subito forte":"Subito (внезапно) + forte (громко).","Subito piano":"Subito (внезапно) + piano (тихо).","Sotto voce":"Буквально «под голосом».","Mezza voce":"Буквально «половина голоса».","Smorzando":"От smorzare, «гасить», как свечу.","Morendo":"Буквально «умирая»: звук тает до тишины.","Con spirito":"Spirito значит «дух»: играй с духом!","Con tenerezza":"Tenerezza значит «нежность».","Deciso":"Decision по-английски «решение».","Delicatamente":"Деликатно.","Dolce":"Dolce значит «сладкий».","Doloroso":"Dolore значит «боль».","Espansivo":"Экспансивный человек бурно показывает чувства.","Espressivo":"Экспрессия.","Estatico":"Экстаз.","Feroce":"Ferocious по-английски «свирепый».","Funebre":"Funeral по-английски «похороны».","Furioso":"Фурия, богиня ярости.","Giocoso":"Gioco значит «игра».","Imitando":"Имитация.","Impetuoso":"От impeto, «порыв».","Irato":"Ira значит «гнев».","Lamentoso":"От lamento, «плач».","Leggiero":"От leggero, «лёгкий».","Lusingando":"От lusingare, «льстить».","Maestoso":"От maestà, «величество».","Marcato":"Маркер выделяет главное.","Marziale":"Марс, бог войны. Военный марш.","Mesto":"Обманка: это не «место», а «грустный».","Nobile":"Noble по-английски «благородный».","Pesante":"Peso значит «вес».","Pomposo":"С помпой!","Risoluto":"Резолюция: решение принято.","Ricercato":"Буквально «изысканный».","Scherzando":"Скерцо значит «шутка».","Semplice":"Simple по-английски «простой».","Sentimento":"Sentimento значит «чувство».","Tranquillo":"Транквилизатор успокаивает.","Veloce":"Велосипед! Velox на латыни «быстрый».","Volante":"От volare, «летать».","Molto":"Много, очень много.","Meno":"Похоже на «менее» и «минус».","Più":"Похоже на «плюс».","Non troppo":"Troppo значит «слишком». Не слишком!","Poco a poco":"Понемногу, шаг за шагом.","Simile":"Similar по-английски «похожий».","Quasi":"Как в слове «квазизвезда»: будто бы звезда.","Alla":"Alla marcia: в духе марша.","Alla breve":"Breve значит «короткий»: доли вдвое крупнее, счёт короче.","Con pedale":"Con значит «с».","Senza pedale":"Senza значит «без».","Una corda":"Una corda значит «одна струна».","Tre corde":"Tre corde значит «три струны»: снова звучат все.","Attacca":"Атакуй следующую часть без паузы!","Da capo al fine":"Capo значит «голова», fine значит «конец».","Mano destra":"Mano значит «рука». Маникюр: уход за руками.","Mano sinistra":"Mano значит «рука», sinistra «левая»."};
+/* Где в листе опечатка: показываем и вариант из листа */
+const NOTE={"Tempo giusto":"В листе напечатано guisto","Marziale":"В листе напечатано marsiale, «марчале»","Liberamente":"В листе напечатано liberamento","Mano destra":"В листе напечатано mana","Mano sinistra":"В листе напечатано mana","Alla":"В листе напечатано a la","Ritenuto":"Сокращённо rit., riten.","Subito forte":"В листе сокращение sF","Subito piano":"В листе сокращение sP"};
+/* Звуковые примеры: темп (число) или приём */
+const DEMO={"Grave":40,"Largo":46,"Lento":54,"Larghetto":60,"Adagio":66,"Andante":80,"Andantino":92,"Moderato":104,"Allegretto":116,"Allegro":138,"Vivo, Vivace":164,"Presto":190};
+for(const t of ["Accelerando","Stringendo","Ritenuto","Ritardando","Rallentando","Allargando","Più mosso","Meno mosso","A tempo","Tempo rubato","Doppio movimento","Legato","Non legato","Portamento","Staccato","Secco","Martellato","Glissando","Piano","Forte","Mezzo piano","Mezzo forte","Diminuendo","Crescendo","Subito forte","Subito piano","Calando","Smorzando","Morendo"])DEMO[t]=t;
+
+const W=[];CATS.forEach(([c,s])=>s.split("\n").forEach(l=>{const [t,p,m]=l.split("|");W.push({t,p,m,c})}));
+const ALL=new Set(W.map(w=>w.t));
+/* В каком порядке приходят новые слова */
+const ORDER=["Медленные темпы","Умеренные темпы","Быстрые темпы","Вспомогательные слова","Способы звукоизвлечения","Динамика","Изменения темпа","Указания в нотах","Характер исполнения"];
+const NEW=ORDER.flatMap(c=>W.filter(w=>w.c===c));
+
+/* ---------- Хранение: b ступень, d когда повторить, f первый день, u учила как новое, t время ответа ---------- */
+const KEY="terminy-v1",$=i=>document.getElementById(i),app=$("app");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const day=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d},now=()=>iso(day());
+const isD=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x);
+let st={r:0,cfg:{n:15,dir:"t",t:0},p:{},ex:{d:"",n:0}};
+function merge(d){ // две копии: по каждому слову побеждает более поздний ответ
+  if(!d||typeof d!=="object")return;
+  if(d.r>st.r){st.r=+d.r;st.ex={d:"",n:0}}
+  if(d.cfg&&d.cfg.t>st.cfg.t&&[10,15,20].includes(d.cfg.n))st.cfg={n:d.cfg.n,dir:d.cfg.dir==="m"?"m":"t",t:+d.cfg.t};
+  for(const t in d.p||{}){const v=d.p[t],o=st.p[t];if(ALL.has(t)&&v&&v.b>=1&&v.b<=5&&isD(v.d)&&isD(v.f)&&(!o||v.t>o.t))st.p[t]={b:+v.b,d:v.d,f:v.f,u:v.u?1:0,a:v.a?1:0,t:+v.t}}
+  for(const t in st.p)if(st.p[t].t<st.r)delete st.p[t];
+  if(!(d.r<st.r)&&d.ex&&isD(d.ex.d)&&(d.ex.d>st.ex.d||d.ex.d===st.ex.d&&d.ex.n>st.ex.n))st.ex={d:d.ex.d,n:+d.ex.n};
+}
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+let view="cards",S,open=false,ask=false;
+let ref=null,fresh=false,busy=false,dirty=false;
+function local(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function save(){local();dirty=true;push()}
+async function push(){
+  if(!ref||!fresh||busy||!dirty)return;busy=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){}
+  busy=false;if(dirty)setTimeout(push,800);
+}
+(async()=>{try{
+  const db=await window.claude?.use?.("db");if(!db)return;ref=db.doc("progress/main");
+  ref.onSnapshot(s=>{
+    const a=JSON.stringify(st);merge(s.exists?s.data():null);
+    if(JSON.stringify(st)!==a){local();if(view==="cards"&&S.mode==="day"&&!S.i&&!open)study()}
+    if(!s.metadata?.fromCache&&!fresh){fresh=true;if(Object.keys(st.p).length||st.cfg.t){dirty=true;push()}}
+  },()=>{});
+}catch(e){}})();
+
+/* ---------- Звук ---------- */
+let ac=null,live=[];
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();return ac}
+function stop(){live.forEach(o=>{try{o.stop()}catch(e){}});live=[]}
+function note(m,at,len,g){
+  const c=ctx(),f=440*2**((m-69)/12),v=c.createGain();v.connect(c.destination);
+  v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(g,at+.006);v.gain.exponentialRampToValueAtTime(Math.max(g*.35,.0002),at+Math.max(len,.05));v.gain.linearRampToValueAtTime(0,at+Math.max(len,.05)+.06);
+  [[1,1],[2,.35],[3,.12]].forEach(([k,a])=>{const o=c.createOscillator(),h=c.createGain();o.type=k===1?"triangle":"sine";o.frequency.value=f*k;h.gain.value=a;o.connect(h).connect(v);o.start(at);o.stop(at+len+.2);live.push(o)});
+}
+const TUNE=[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62,60]; // тема «Оды к радости» Бетховена
+function demo(t){
+  stop();const k=DEMO[t],c=ctx();let at=c.currentTime+.08;
+  if(k==="Glissando"){[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84].forEach((m,i)=>note(m,at+i*.055,.09,.22));return}
+  const N=typeof k==="number"?(k<70?6:k<110?8:16):16;
+  for(let i=0;i<N;i++){
+    const x=i/(N-1),two=i>=8;let b=typeof k==="number"?k:126,g=.2,L=.92;
+    switch(k){
+      case"Accelerando":case"Stringendo":b=80+150*x;break;
+      case"Ritenuto":b=two?66:140;break;
+      case"Ritardando":case"Rallentando":b=160-105*x;break;
+      case"Allargando":b=150-90*x;g=.14+.2*x;break;
+      case"Più mosso":b=two?160:100;break;case"Meno mosso":b=two?88:140;break;
+      case"A tempo":b=i>4&&i<10?66:138;break;
+      case"Tempo rubato":b=120+45*Math.sin(i*1.1);break;
+      case"Doppio movimento":b=two?192:96;break;
+      case"Legato":L=1.12;break;case"Non legato":L=.68;break;case"Portamento":L=.8;b=92;break;
+      case"Staccato":L=.22;break;case"Secco":L=.14;break;case"Martellato":L=.18;g=.36;break;
+      case"Piano":g=.05;break;case"Mezzo piano":g=.1;break;case"Mezzo forte":g=.19;break;case"Forte":g=.36;break;
+      case"Diminuendo":g=.36-.33*x;break;case"Crescendo":g=.03+.34*x;break;
+      case"Subito forte":g=two?.38:.06;break;case"Subito piano":g=two?.05:.36;break;
+      case"Calando":case"Smorzando":g=.25-.21*x;b=126-50*x;break;
+      case"Morendo":g=.2*(1-x)**1.6+.004;b=120-65*x;break;
+    }
+    const d=60/b;note(TUNE[i],at,d*L,g);at+=d;
+  }
+}
+let itv=null;const voices=()=>{try{itv=speechSynthesis.getVoices().find(v=>/^it/i.test(v.lang))||null}catch(e){}};
+voices();try{speechSynthesis.addEventListener("voiceschanged",voices)}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=itv;u.lang="it-IT";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const sound=t=>(DEMO[t]||itv)?`<div class="snd">${DEMO[t]?`<button class="ghost" data-demo="${t}">Послушать пример</button>`:""}${itv?`<button class="ghost" data-say="${t}">Произнести</button>`:""}</div>`:"";
+
+
+/* ---------- Карточки ---------- */
+const GAP=[0,1,2,4,7,14],GOOD=3;
+const box=t=>st.p[t]?.b||0,lim=()=>st.cfg.n+(st.ex.d===now()?st.ex.n:0);
+const learnt=()=>W.filter(w=>st.p[w.t]?.u&&st.p[w.t].f===now()).length;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function study(){
+  S={mode:"day",i:0,q:[...shuf(W.filter(w=>box(w.t)&&st.p[w.t].d<=now())),...NEW.filter(w=>!box(w.t))]};trim();cards();
+}
+function trim(){if(S.mode==="day"&&learnt()>=lim())S.q=S.q.filter(w=>box(w.t))}
+function deck(mode,a){S={mode,i:0,q:shuf(a),n:a.length,ok:0,bad:[]};cards();scrollTo(0,0)}
+/* Когда слово вернётся после «Знаю»: сразу знала; сегодня уже просила повторить или ошиблась; вспомнила в новый день */
+function after(w){
+  const o=st.p[w.t];if(!o)return{b:GOOD,n:GAP[GOOD]};
+  if(o.a&&iso(new Date(o.t))===now())return{b:o.b,n:1};
+  const b=Math.min(5,o.b+1);return{b,n:GAP[b]};
+}
+const when=n=>n===1?"завтра":`через ${n} ${n<5?"дня":"дней"}`;
+function answer(k){ // 0 не знаю, 2 вспомнила, но повторить, 1 знаю
+  const w=S.q[0],o=st.p[w.t],T=Date.now(),d=S.mode==="day",x=after(w);S.q.shift();S.i++;
+  if(k===1){
+    S.ok++;if(d)st.p[w.t]={b:x.b,d:iso(day(x.n)),f:o?.f||now(),u:o?o.u:0,a:0,t:T};
+  }else{
+    if(S.mode==="test")S.bad.push(w);else S.q.splice(k?10:4,0,w);
+    if(o||d)st.p[w.t]={b:k&&o?o.b:1,d:now(),f:o?.f||now(),u:o?o.u:1,a:1,t:T};
+  }
+  save();trim();open=false;cards();
+}
+function cards(){
+  view="cards";stop();open=false;const w=S.q[0],know=W.filter(x=>box(x.t)>=GOOD).length,d=S.mode==="day";
+  let h=`<div class="top"><h1>Музыкальные термины</h1>${d?"":`<button class="ghost" data-go="day">Закончить</button>`}</div>`;
+  h+=d?`<div><div class="top mut" style="margin-bottom:6px"><span>Знаешь ${know} из ${W.length}</span><span>Новых сегодня: ${learnt()} из ${lim()}</span></div><div class="bar"><i style="width:${know/W.length*100}%"></i></div></div>`
+    :`<p class="mut">${S.mode==="test"?"Проверка":S.name}. ${S.mode==="test"?`Осталось карточек: ${S.q.length}`:`Осталось: ${S.q.length}`}</p>`;
+  if(w)h+=`<div class="fc" id="fc" role="button" tabindex="0" aria-label="Перевернуть карточку"></div><div id="act"></div>`;
+  else if(d){const rest=W.some(x=>!box(x.t));h+=`<div class="fc" style="cursor:default"><div class="mean">${rest?"На сегодня всё!":"Все слова пройдены!"}</div><p class="mut">Завтра карточки вернутся, чтобы слова не забылись.</p></div>${rest?`<button class="big sec" data-go="more">Ещё 5 новых слов</button>`:""}`}
+  else h+=`<div class="fc" style="cursor:default"><div class="mean">${S.mode==="test"?`Верно ${S.ok} из ${S.n}`:"Раздел пройден!"}</div>${S.bad.length?`<p>Повторить: ${S.bad.map(x=>x.t).join(", ")}</p><p class="mut">Эти слова вернутся в сегодняшние карточки.</p>`:""}</div><button class="big" data-go="day">К карточкам</button>`;
+  if(d){
+    const seen=W.filter(x=>box(x.t));
+    h+=`<div class="two">${seen.length>4?`<button class="big sec" data-go="test">Проверка</button>`:""}<button class="big sec" data-go="list" ${seen.length>4?"":`style="grid-column:1/-1"`}>Все слова</button></div>
+    <section class="card"><h2>Разделы</h2>${CATS.map(([c])=>{const a=W.filter(x=>x.c===c),l=a.filter(x=>box(x.t)>=GOOD).length;return`<button class="cat" data-cat="${c}">${c}<span>${l} из ${a.length}</span><div class="bar"><i style="width:${l/a.length*100}%"></i></div></button>`}).join("")}</section>
+    <section class="card"><h2>Настройки</h2><p class="mut">На лицевой стороне</p><div class="seg">${[["t","Термин"],["m","Значение"]].map(([k,n])=>`<button data-dir="${k}" aria-pressed="${k===st.cfg.dir}" class="${k===st.cfg.dir?"on":""}">${n}</button>`).join("")}</div>
+    <p class="mut">Сколько незнакомых слов брать в день</p><div class="seg">${[10,15,20].map(n=>`<button data-n="${n}" aria-pressed="${n===st.cfg.n}" class="${n===st.cfg.n?"on":""}">${n}</button>`).join("")}</div>
+    <button class="link" data-reset="1">${ask?"Точно стереть? Нажми ещё раз":"Начать всё с нуля"}</button></section>`;
+  }
+  app.innerHTML=h;if(w)face();
+}
+function face(){
+  const w=S.q[0],m=st.cfg.dir==="m",f=$("fc");f.className="fc"+(open?" back":"");
+  f.innerHTML=!open?(m?`<div class="mean">${w.m}</div>`:`<div class="term" lang="it">${w.t}</div>`)+`<p class="mut">Нажми, чтобы перевернуть</p>`
+   :`<div class="term" lang="it">${w.t}</div><div class="pron">${w.p}</div><div class="mean">${w.m}</div>${HOOK[w.t]?`<p class="hook">${HOOK[w.t]}</p>`:""}${NOTE[w.t]?`<p class="mut">${NOTE[w.t]}</p>`:""}${sound(w.t)}`;
+  $("act").innerHTML=open?S.mode==="test"?`<div class="two"><button class="big sec" data-a="0">Не знаю</button><button class="big ok" data-a="1">Знаю</button></div>`
+   :`<div class="three"><button class="big sec" data-a="0">Не знаю<small>скоро ещё раз</small></button><button class="big sec" data-a="2">Повторить<small>сегодня позже</small></button><button class="big ok" data-a="1">Знаю<small>${S.mode==="day"?when(after(w).n):"дальше"}</small></button></div>`:`<button class="big" data-flip="1">Перевернуть</button>`;
+}
+function flip(){if(!open){open=true;face()}}
+function list(q){
+  q=q.toLowerCase().trim().normalize("NFD");
+  $("lst").innerHTML=W.filter(x=>(x.t+" "+x.p+" "+x.m).toLowerCase().normalize("NFD").includes(q)).map(x=>`<div class="w1"><div><b>${x.t}</b><div class="mut">${x.p} · <b>${x.m}</b>${NOTE[x.t]?`<br>${NOTE[x.t]}`:""}</div></div>${DEMO[x.t]?`<button class="ghost" data-demo="${x.t}" aria-label="Послушать ${x.t}">Звук</button>`:""}</div>`).join("")||`<p class="mut">Ничего не нашлось.</p>`;
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button"),d=b?.dataset;
+  if(!b){if(e.target.closest("#fc"))flip();return}
+  if(!d.reset)ask=false;
+  if(d.demo)demo(d.demo);else if(d.say)say(d.say);
+  else if(d.flip)flip();else if(d.a)answer(+d.a);
+  else if(d.go==="day"){study();scrollTo(0,0)}
+  else if(d.go==="more"){st.ex={d:now(),n:(st.ex.d===now()?st.ex.n:0)+5};save();study()}
+  else if(d.go==="test")deck("test",shuf(W.filter(x=>box(x.t))).slice(0,20));
+  else if(d.go==="list"){view="list";app.innerHTML=`<div class="top"><h1>Все слова</h1><button class="ghost" data-go="day">Назад</button></div><input id="find" type="search" placeholder="Найти слово или значение" aria-label="Найти слово" autocomplete="off"><section class="card" id="lst" style="gap:0"></section>`;list("");scrollTo(0,0)}
+  else if(d.cat){deck("cat",W.filter(x=>x.c===d.cat));S.name=d.cat;cards()}
+  else if(d.dir||d.n){st.cfg={...st.cfg,...(d.dir?{dir:d.dir}:{n:+d.n}),t:Date.now()};save();study()}
+  else if(d.reset){if(!ask){ask=true;cards()}else{ask=false;st.r=Date.now();st.p={};st.ex={d:"",n:0};save();study();scrollTo(0,0)}}
+});
+app.addEventListener("input",e=>{if(e.target.id==="find")list(e.target.value)});
+document.addEventListener("keydown",e=>{
+  if(view!=="cards"||!S.q[0]||e.target.closest?.("button,input"))return;
+  if(!open&&(e.key===" "||e.key==="Enter")){e.preventDefault();flip()}
+  else if(open&&e.key==="ArrowRight")answer(1);else if(open&&e.key==="ArrowLeft")answer(0);else if(open&&e.key==="ArrowDown"&&S.mode!=="test"){e.preventDefault();answer(2)}
+});
+let last=now();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&last!==now()){last=now();if(view==="cards")study()}});
+study();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
