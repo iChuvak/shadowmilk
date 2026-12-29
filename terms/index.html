@@ -47,6 +47,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;-w
 .w1{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.w1 .mut b{color:var(--ink);font-weight:600}
 #find{width:100%;font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
 .link{background:none;border:0;color:var(--muted);font-size:15px;text-decoration:underline;align-self:flex-start;padding:0}
+html{overflow-x:clip}
+.back .term{touch-action:manipulation;user-select:none;-webkit-user-select:none;position:relative;z-index:3}.term span{display:inline-block}
+.over{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px;cursor:pointer;overflow:hidden}
+.over .face{width:150px;height:150px}.over p{font-size:21px;font-weight:600;max-width:24em;white-space:pre-line}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snow i{position:absolute;top:-14px;border-radius:50%;background:light-dark(#b3c3ee,#fff);opacity:.6;animation:fall linear infinite}
+@keyframes fall{50%{transform:translate(18px,52vh)}to{transform:translate(-8px,106vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
 </style>
 </head>
 <body>
@@ -257,6 +265,7 @@ function demo(t){
     const d=60/b;note(TUNE[i],at,d*L,g);at+=d;
   }
 }
+const ping=i=>{try{note([60,62,64,65,67,69,71][i%7]+12*Math.floor(i/7),ctx().currentTime+.01,.12,.14)}catch(e){}};
 let itv=null;const voices=()=>{try{itv=speechSynthesis.getVoices().find(v=>/^it/i.test(v.lang))||null}catch(e){}};
 voices();try{speechSynthesis.addEventListener("voiceschanged",voices)}catch(e){}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=itv;u.lang="it-IT";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
@@ -321,9 +330,61 @@ function list(q){
   q=q.toLowerCase().trim().normalize("NFD");
   $("lst").innerHTML=W.filter(x=>(x.t+" "+x.p+" "+x.m).toLowerCase().normalize("NFD").includes(q)).map(x=>`<div class="w1"><div><b>${x.t}</b><div class="mut">${x.p} · <b>${x.m}</b>${NOTE[x.t]?`<br>${NOTE[x.t]}`:""}</div></div>${DEMO[x.t]?`<button class="ghost" data-demo="${x.t}" aria-label="Послушать ${x.t}">Звук</button>`:""}</div>`).join("")||`<p class="mut">Ничего не нашлось.</p>`;
 }
+/* ---------- Пасхалки ---------- */
+const LETTER="Обожаю тебя, мой любимый мацуевистый пианист"; // текст тайной записки; пусто: только мелодия и Нотка. Виден всем, кто откроет код
+const SECRET=92162; // слово для поиска, зашифровано
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const seq=(a,d,len,g)=>{stop();const t=ctx().currentTime+.05;a.forEach((m,i)=>m&&note(m,t+i*d,len,typeof g==="function"?g(i/(a.length-1)):g))};
+const UP=[60,62,64,65,67,69,71,72,74,76,77,79,81,83,84];
+// ключ: [звук, движение слова]. Трижды нажать на термин на обороте
+const LIVE={
+  "Presto":[()=>seq([...UP,...[...UP].reverse()],.05,.06,.2),e=>e.animate([{transform:"none"},{transform:"translateX(110vw) skewX(-25deg)",offset:.3},{transform:"translateX(-110vw) skewX(-25deg)",offset:.31},{transform:"none"}],{duration:1100,easing:"ease-in-out"})],
+  "Accelerando":[()=>{stop();let t=ctx().currentTime+.05;for(let i=0;i<20;i++){note(i%2?67:60,t,.08,.2);t+=.42*.86**i+.04}},e=>e.animate([{transform:"rotate(0)"},{transform:"rotate(1080deg)"}],{duration:2600,easing:"cubic-bezier(.7,0,.9,.4)"})],
+  "Crescendo":[()=>seq([60,64,67,72,76,79,84,84],.3,.4,x=>.03+.32*x),e=>e.animate([{transform:"scale(.5)"},{transform:"scale(2.6)",offset:.85},{transform:"none"}],{duration:2700,easing:"ease-in"})],
+  "Diminuendo":[()=>seq([84,79,76,72,67,64,60,60],.3,.4,x=>.33-.31*x),e=>e.animate([{transform:"scale(1.7)"},{transform:"scale(.15)",offset:.85},{transform:"none"}],{duration:2700,easing:"ease-out"})],
+  "Morendo":[()=>seq([72,71,67,64,60,59,57],.5,.7,x=>.2*(1-x)**1.5+.006),e=>e.animate([{opacity:1,filter:"blur(0)"},{opacity:0,filter:"blur(9px)",offset:.75},{opacity:0,offset:.88},{opacity:1}],{duration:4200})],
+  "Staccato":[e=>seq([...e.textContent].map((_,i)=>UP[i]),.16,.05,.25),e=>letters(e).forEach((s,i)=>s.animate([{transform:"none"},{transform:"translateY(-38px)"},{transform:"none"}],{duration:260,delay:50+i*160,easing:"ease-out"}))],
+  "Glissando":[()=>seq([...UP].reverse(),.07,.1,.22),e=>e.animate([{transform:"none"},{transform:"translate(-40px,-70px) rotate(18deg)",offset:.25},{transform:"translate(70px,120px) rotate(18deg)",offset:.75},{transform:"none"}],{duration:1500,easing:"ease-in-out"})],
+  "Pesante":[()=>{stop();const t=ctx().currentTime+.42;[36,43,48].forEach(m=>note(m,t,1.2,.32))},e=>{e.animate([{transform:"translateY(-130px)"},{transform:"translateY(0) scale(1.15,.75)",offset:.75},{transform:"none"}],{duration:560,easing:"ease-in"});$("fc").animate([0,9,-7,5,-3,0].map(y=>({transform:`translateY(${y}px)`})),{duration:420,delay:420})}],
+  "Subito forte":[()=>{stop();const t=ctx().currentTime+.05;[60,62,64,65,67].forEach((m,i)=>note(m,t+i*.32,.25,.03));[48,60,64,67,72].forEach(m=>note(m,t+1.75,1,.2))},e=>e.animate([{transform:"scale(.45)",opacity:.35},{transform:"scale(.45)",opacity:.35,offset:.62},{transform:"scale(2.1)",opacity:1,offset:.66},{transform:"scale(1.9) rotate(3deg)",offset:.8},{transform:"none"}],{duration:2800})],
+  "Volante":[()=>seq([72,76,79,84,79,76,72,76,79,84,88],.13,.25,.15),e=>e.animate([{transform:"none"},{transform:"translate(60px,-90px) rotate(-14deg)"},{transform:"translate(-70px,-150px) rotate(12deg)"},{transform:"translate(-30px,-40px) rotate(-6deg)"},{transform:"none"}],{duration:2600,easing:"ease-in-out"})],
+  "Tempo rubato":[()=>{stop();let t=ctx().currentTime+.05;[64,64,65,67,67,65,64,62,60].forEach((m,i)=>{const d=[.6,.25,.2,.75,.2,.2,.3,.6,.8][i];note(m,t,d,.18);t+=d})},e=>e.animate([0,-14,5,-4,16,-9,0].map((r,i)=>({transform:`rotate(${r}deg) translateX(${r*1.5}px)`,offset:[0,.18,.26,.32,.62,.8,1][i]})),{duration:3800,easing:"ease-in-out"})],
+  "Furioso":[()=>seq([48,51,54,57,48,51,54,57,45,48,51,54,45,48,51,54],.075,.08,.26),e=>e.animate(Array.from({length:17},(_,i)=>({transform:i%16?`translate(${i%2?9:-9}px,${i%3*5-5}px) rotate(${i%2?4:-4}deg) scale(1.2)`:"none",color:i%16?"#e0243c":"currentColor"})),{duration:1250})],
+  "Da capo al fine":[()=>{},()=>dacapo()]
+};
+function letters(e){e.innerHTML=[...e.textContent].map(c=>`<span>${c}</span>`).join("");return[...e.children]}
+let taps=0,tapAt=0;
+function tapTerm(e){
+  const n=Date.now(),l=LIVE[S.q[0].t];taps=n-tapAt<600?taps+1:1;tapAt=n;
+  if(taps<3||!l)return;taps=0;l[0](e);if(!calm||S.q[0].t==="Da capo al fine")l[1](e);
+}
+function over(html){const o=document.createElement("div");o.className="over";o.innerHTML=html;document.body.append(o);return o}
+function dacapo(){
+  let a=W.filter(w=>box(w.t)>=GOOD);if(a.length<8)a=W;a=shuf(a).slice(0,36);
+  const o=over(`<div class="term" lang="it"></div><p class="mut"></p>`),t=o.children[0],p=o.children[1];let i=0,id;
+  o.onclick=()=>{clearInterval(id);stop();o.remove()};
+  id=setInterval(()=>{
+    if(!o.isConnected)return clearInterval(id);
+    if(i<a.length){t.textContent=a[i].t;ping(i%15);i++;return}
+    clearInterval(id);t.textContent="Fine";p.textContent="Это значит «конец». Но карточки ещё есть!";
+    [48,60,64,67,72].forEach(m=>note(m,ctx().currentTime+.05,1.6,.16));
+  },calm?260:110);
+}
+const NOTKA=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="40" y="8" width="4" height="36" fill="#6a6ae0"/><path d="M44 8 q14 5 9 20" fill="none" stroke="#6a6ae0" stroke-width="4" stroke-linecap="round"/><ellipse cx="27" cy="44" rx="17" ry="13" fill="#8080ee"/><g fill="#1d1b3a"><circle cx="20" cy="42" r="3"/><circle cx="34" cy="42" r="3"/></g><path d="M22 48 q5 5 10 0" fill="none" stroke="#1d1b3a" stroke-width="2" stroke-linecap="round"/></svg>`;
+function secret(){ // начало «К Элизе» Бетховена
+  $("find")?.blur();const tune=()=>seq([76,75,76,75,76,71,74,72,69,0,60,64,69,71,0,64,68,71,72],.23,.3,.17);
+  const o=over(`<div class="face">${NOTKA}</div><p></p>`);o.children[1].textContent=LETTER||"Ты нашла секрет!";
+  if(!calm)o.children[0].animate([-9,9,-9].map(r=>({transform:`rotate(${r}deg)`})),{duration:920,iterations:6,easing:"ease-in-out"});
+  tune();let mute=ac.state!=="running";setTimeout(()=>{if(ac.state==="running")mute=false},250);
+  o.onclick=()=>{if(mute){mute=false;tune()}else{stop();o.remove()}};
+}
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.codePointAt(0))%1000003,7);
+{const d=new Date(),m=d.getMonth();if(m===11||m===0&&d.getDate()<15){ // снег с 1 декабря по 14 января, как в «Рюкзаке»
+  const s=document.createElement("div");s.className="snow";s.setAttribute("aria-hidden","true");
+  s.innerHTML=Array.from({length:16},(_,i)=>{const z=4+i%4*2;return`<i style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;animation-duration:${11+i*7%9}s;animation-delay:-${i*5%17}s"></i>`}).join("");document.body.append(s)}}
 app.addEventListener("click",e=>{
   const b=e.target.closest("button"),d=b?.dataset;
-  if(!b){if(e.target.closest("#fc"))flip();return}
+  if(!b){const t=e.target.closest(".back .term");if(t)tapTerm(t);else if(e.target.closest("#fc"))flip();return}
   if(!d.reset)ask=false;
   if(d.demo)demo(d.demo);else if(d.say)say(d.say);
   else if(d.flip)flip();else if(d.a)answer(+d.a);
@@ -335,7 +396,7 @@ app.addEventListener("click",e=>{
   else if(d.dir||d.n){st.cfg={...st.cfg,...(d.dir?{dir:d.dir}:{n:+d.n}),t:Date.now()};save();study()}
   else if(d.reset){if(!ask){ask=true;cards()}else{ask=false;st.r=Date.now();st.p={};st.ex={d:"",n:0};save();study();scrollTo(0,0)}}
 });
-app.addEventListener("input",e=>{if(e.target.id==="find")list(e.target.value)});
+app.addEventListener("input",e=>{if(e.target.id==="find"){list(e.target.value);if(hash(e.target.value.trim().toLowerCase())===SECRET)secret()}});
 document.addEventListener("keydown",e=>{
   if(view!=="cards"||!S.q[0]||e.target.closest?.("button,input"))return;
   if(!open&&(e.key===" "||e.key==="Enter")){e.preventDefault();flip()}
