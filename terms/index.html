@@ -167,7 +167,7 @@ Poco|поко|Немного
 Più|пью|Более
 Non troppo|нон троппо|Не очень
 Subito|субито|Внезапно
-Alla|алла|В духе
+Alla|алла (а ля)|В духе
 Quasi|квази|Подобно, как бы, вроде
 Poco a poco|поко а поко|Мало-помалу
 Sempre|сэмпрэ|Всё время
@@ -190,7 +190,7 @@ const NOTE={"Tempo giusto":"В листе напечатано guisto","Marziale
 const DEMO={"Grave":40,"Largo":46,"Lento":54,"Larghetto":60,"Adagio":66,"Andante":80,"Andantino":92,"Moderato":104,"Allegretto":116,"Allegro":138,"Vivo, Vivace":164,"Presto":190};
 for(const t of ["Accelerando","Stringendo","Ritenuto","Ritardando","Rallentando","Allargando","Più mosso","Meno mosso","A tempo","Tempo rubato","Doppio movimento","Legato","Non legato","Portamento","Staccato","Secco","Martellato","Glissando","Piano","Forte","Mezzo piano","Mezzo forte","Diminuendo","Crescendo","Subito forte","Subito piano","Calando","Smorzando","Morendo"])DEMO[t]=t;
 
-const W=[];CATS.forEach(([c,s])=>s.split("\n").forEach(l=>{const [t,p,m]=l.split("|");W.push({t,p,m,c})}));
+const W=[];CATS.forEach(([c,s])=>s.split("\n").forEach(l=>{const [t,p,m]=l.split("|");W.push({t,s:t==="Alla"?"Alla (à la)":t,p,m,c})}));
 const ALL=new Set(W.map(w=>w.t));
 /* В каком порядке приходят новые слова */
 const ORDER=["Медленные темпы","Умеренные темпы","Быстрые темпы","Вспомогательные слова","Способы звукоизвлечения","Динамика","Изменения темпа","Указания в нотах","Характер исполнения"];
@@ -307,7 +307,7 @@ function cards(){
     :`<p class="mut">${S.mode==="test"?"Проверка":S.name}. ${S.mode==="test"?`Осталось карточек: ${S.q.length}`:`Осталось: ${S.q.length}`}</p>`;
   if(w)h+=`<div class="fc" id="fc" role="button" tabindex="0" aria-label="Перевернуть карточку"></div><div id="act"></div>`;
   else if(d){const rest=W.some(x=>!box(x.t));h+=`<div class="fc" style="cursor:default"><div class="mean">${rest?"На сегодня всё!":"Все слова пройдены!"}</div><p class="mut">Завтра карточки вернутся, чтобы слова не забылись.</p></div>${rest?`<button class="big sec" data-go="more">Ещё 5 новых слов</button>`:""}`}
-  else h+=`<div class="fc" style="cursor:default"><div class="mean">${S.mode==="test"?`Верно ${S.ok} из ${S.n}`:"Раздел пройден!"}</div>${S.bad.length?`<p>Повторить: ${S.bad.map(x=>x.t).join(", ")}</p><p class="mut">Эти слова вернутся в сегодняшние карточки.</p>`:""}</div><button class="big" data-go="day">К карточкам</button>`;
+  else h+=`<div class="fc" style="cursor:default"><div class="mean">${S.mode==="test"?`Верно ${S.ok} из ${S.n}`:"Раздел пройден!"}</div>${S.bad.length?`<p>Повторить: ${S.bad.map(x=>x.s).join(", ")}</p><p class="mut">Эти слова вернутся в сегодняшние карточки.</p>`:""}</div><button class="big" data-go="day">К карточкам</button>`;
   if(d){
     const seen=W.filter(x=>box(x.t));
     h+=`<div class="two">${seen.length>4?`<button class="big sec" data-go="test">Проверка</button>`:""}<button class="big sec" data-go="list" ${seen.length>4?"":`style="grid-column:1/-1"`}>Все слова</button></div>
@@ -320,15 +320,15 @@ function cards(){
 }
 function face(){
   const w=S.q[0],m=st.cfg.dir==="m",f=$("fc");f.className="fc"+(open?" back":"");
-  f.innerHTML=!open?(m?`<div class="mean">${w.m}</div>`:`<div class="term" lang="it">${w.t}</div>`)+`<p class="mut">Нажми, чтобы перевернуть</p>`
-   :`<div class="term" lang="it">${w.t}</div><div class="pron">${w.p}</div><div class="mean">${w.m}</div>${HOOK[w.t]?`<p class="hook">${HOOK[w.t]}</p>`:""}${NOTE[w.t]?`<p class="mut">${NOTE[w.t]}</p>`:""}${sound(w.t)}`;
+  f.innerHTML=!open?(m?`<div class="mean">${w.m}</div>`:`<div class="term" lang="it">${w.s}</div>`)+`<p class="mut">Нажми, чтобы перевернуть</p>`
+   :`<div class="term" lang="it">${w.s}</div><div class="pron">${w.p}</div><div class="mean">${w.m}</div>${HOOK[w.t]?`<p class="hook">${HOOK[w.t]}</p>`:""}${NOTE[w.t]?`<p class="mut">${NOTE[w.t]}</p>`:""}${sound(w.t)}`;
   $("act").innerHTML=open?S.mode==="test"?`<div class="two"><button class="big sec" data-a="0">Не знаю</button><button class="big ok" data-a="1">Знаю</button></div>`
    :`<div class="three"><button class="big sec" data-a="0">Не знаю<small>скоро ещё раз</small></button><button class="big sec" data-a="2">Повторить<small>сегодня позже</small></button><button class="big ok" data-a="1">Знаю<small>${S.mode==="day"?when(after(w).n):"дальше"}</small></button></div>`:`<button class="big" data-flip="1">Перевернуть</button>`;
 }
 function flip(){if(!open){try{ctx()}catch(e){}open=true;face()}}
 function list(q){
   q=q.toLowerCase().trim().normalize("NFD");
-  $("lst").innerHTML=W.filter(x=>(x.t+" "+x.p+" "+x.m).toLowerCase().normalize("NFD").includes(q)).map(x=>`<div class="w1"><div><b>${x.t}</b><div class="mut">${x.p} · <b>${x.m}</b>${NOTE[x.t]?`<br>${NOTE[x.t]}`:""}</div></div>${DEMO[x.t]?`<button class="ghost" data-demo="${x.t}" aria-label="Послушать ${x.t}">Звук</button>`:""}</div>`).join("")||`<p class="mut">Ничего не нашлось.</p>`;
+  $("lst").innerHTML=W.filter(x=>(x.s+" "+x.p+" "+x.m).toLowerCase().normalize("NFD").includes(q)).map(x=>`<div class="w1"><div><b>${x.s}</b><div class="mut">${x.p} · <b>${x.m}</b>${NOTE[x.t]?`<br>${NOTE[x.t]}`:""}</div></div>${DEMO[x.t]?`<button class="ghost" data-demo="${x.t}" aria-label="Послушать ${x.t}">Звук</button>`:""}</div>`).join("")||`<p class="mut">Ничего не нашлось.</p>`;
 }
 /* ---------- Пасхалки ---------- */
 // Тайные записки: каждый день новая, первая всегда первая. Текст виден всем, кто откроет код
@@ -389,7 +389,7 @@ function dacapo(){
   o.onclick=()=>{clearInterval(id);stop();o.remove()};
   id=setInterval(()=>{
     if(!o.isConnected)return clearInterval(id);
-    if(i<a.length){t.textContent=a[i].t;ping(i%15);i++;return}
+    if(i<a.length){t.textContent=a[i].s;ping(i%15);i++;return}
     clearInterval(id);t.textContent="Fine";p.textContent="Это значит «конец». Но карточки ещё есть!";
     [48,60,64,67,72].forEach(m=>note(m,ctx().currentTime+.05,1.6,.16));
   },calm?260:110);
